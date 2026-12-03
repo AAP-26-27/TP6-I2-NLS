@@ -1,5 +1,3 @@
-#! /usr/bin/env python3
-
 """ fonctions utiles pour la lecture et l'affichage des fichiers CSV IGDB 
 TODO : rien à faire dans ce fichier """
 
@@ -150,12 +148,11 @@ if __name__ == "__main__":
     print(champs_legende)
     print("Entrees :", len(data_games))
     
-    if len(data_games) >0 : 
-        afficher_legende(data_games[0])
-        for i in range(0,5) :
-            afficher_data(i,data_games[i])
+    if len(data_games) > 0 : 
+        afficher_legende_tabulaire(data_games[0])
+        for i in range(0, min(5, len(data_games))) :
+            afficher_data_tabulaire(i, data_games[i])
 
     indice = int(input("Saisir indice du jeu à afficher > "))
-    if indice >=0 and indice <= len(data_games) :
+    if indice >= 0 and indice < len(data_games) :
         afficher_fiche(data_games[indice])
-    

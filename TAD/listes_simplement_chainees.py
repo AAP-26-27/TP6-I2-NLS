@@ -53,11 +53,8 @@ class ListeChainee:
                 cell = cell.suivant
             return taille
 
-    # Nombre de cellules en version récursive
     def longueur_recursif(self):
         def longueur_rec(cell): 
-            # ordre de la récurrence ?  Le nombre de mailles de la liste
-            # cas de base ? Cellule None
             if cell is None:
                 return 0
             else :  # cas général ?
@@ -250,12 +247,10 @@ class ListeChainee:
 
 
 def afficher_legende_simple(data) :
-    """ TODO : Afficher “affichage par callback” """
-    pass
+    print("affichage par callback")
 
 def afficher_data_simple(indice,data): 
-    """ TODO : Afficher ‘(indice) data ->’ """
-    pass
+    print(f"({indice}) {data} ->", end=" ")
 
 def tests():
 
@@ -266,9 +261,9 @@ def tests():
     # --------------------------------------------------
     print("\n--- 1. CRÉATION DES LISTES ---")
 
-    L = ListeChainee("L") # TODO : passer les fonctions d'affichage en paramètre des constructeurs"
-    L1 = ListeChainee("L1")
-    L2 = ListeChainee("L2")
+    L = ListeChainee("L", afficher_legende_simple, afficher_data_simple)
+    L1 = ListeChainee("L1", afficher_legende_simple, afficher_data_simple)
+    L2 = ListeChainee("L2", afficher_legende_simple, afficher_data_simple)
 
     L.inserer_tete(10)
     L.inserer_tete(20)
@@ -341,7 +336,7 @@ def tests():
 
     print("\n--- 6. INSERTIONS AVANT ET APRÈS ---")
 
-    L3 = ListeChainee("L3")
+    L3 = ListeChainee("L3", afficher_legende_simple, afficher_data_simple)
 
     for val in [10, 20, 30]:
         L3.inserer_queue(val)
@@ -370,7 +365,7 @@ def tests():
 
     print("\n--- 7. SUPPRESSIONS EN POSITION ---")
 
-    L4 = ListeChainee("L4")
+    L4 = ListeChainee("L4", afficher_legende_simple, afficher_data_simple)
 
     for val in [10, 20, 30, 40, 50]:
         L4.inserer_queue(val)
@@ -404,7 +399,7 @@ def tests():
 
     print("\n--- 8. SUPPRESSIONS EN TÊTE ET EN QUEUE ---")
 
-    L5 = ListeChainee("L5")
+    L5 = ListeChainee("L5", afficher_legende_simple, afficher_data_simple)
 
     # Suppression dans une liste vide
     L5.supprimer_tete()
@@ -430,7 +425,7 @@ def tests():
 
     print("\n--- 9. INSERTIONS EN TÊTE ET EN QUEUE ---")
 
-    L6 = ListeChainee("L6")
+    L6 = ListeChainee("L6", afficher_legende_simple, afficher_data_simple)
 
     L6.inserer_tete(10)
     L6.afficher()
@@ -450,7 +445,7 @@ def tests():
 
     print("\n--- 10. INSERTIONS ET SUPPRESSIONS RÉCURSIVES ---")
 
-    L7 = ListeChainee("L7")
+    L7 = ListeChainee("L7", afficher_legende_simple, afficher_data_simple)
 
     # Insertion récursive en queue
     L7.inserer_queue_recursif(10)
